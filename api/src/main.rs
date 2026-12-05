@@ -163,7 +163,7 @@ async fn main() -> Result<(), anyhow::Error> {
         };
 
     let mut opt = ConnectOptions::new(settings.database.url.to_owned());
-    opt.max_connections(30)
+    opt.max_connections(15)
         .min_connections(0)
         .connect_timeout(Duration::from_secs(8))
         .idle_timeout(Duration::from_secs(30))
@@ -175,7 +175,7 @@ async fn main() -> Result<(), anyhow::Error> {
 
     let job_executor_cancellation_token = CancellationToken::default();
 
-    let event_manager = EventManager::new(db.clone(), 10).await?;
+    let event_manager = EventManager::new(db.clone(), 5).await?;
     let job_scheduler = job_executor::JobExecutor::new(
         db.clone(),
         event_manager.clone(),

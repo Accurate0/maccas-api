@@ -39,7 +39,7 @@ async fn main() -> Result<(), anyhow::Error> {
     let settings = Settings::new()?;
 
     let mut opt = ConnectOptions::new(settings.database.url.to_owned());
-    opt.max_connections(20)
+    opt.max_connections(10)
         .min_connections(0)
         .connect_timeout(Duration::from_secs(8))
         .idle_timeout(Duration::from_secs(8))
