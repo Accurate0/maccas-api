@@ -58,7 +58,7 @@ impl ApiClient {
             .header("mcd-uuid", Self::get_uuid())
             .header(
                 "user-agent",
-                "MCDSDK/42.0.62 (Android; 34; en-US) GMA/9.102.5",
+                "MCDSDK/42.0.62 (Android; 34; en-US) GMA/26.94.5",
             )
             .header("mcd-sourceapp", "GMA")
             .header("mcd-marketid", "AU")
