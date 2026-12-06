@@ -1,6 +1,0 @@
-query GetPoints($minimumCurrentPoints: Int!) {
-	maccasPoints(filter: { minimumCurrentPoints: $minimumCurrentPoints }) {
-		currentPoints
-		accountId
-	}
-}

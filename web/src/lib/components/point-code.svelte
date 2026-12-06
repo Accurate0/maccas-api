@@ -4,7 +4,8 @@
 	import { onMount } from 'svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { writable } from 'svelte/store';
-	import type { GetAccountCode$result } from '$houdini';
+	import type { ResultOf } from '$lib/graphql';
+	import type { GetAccountCode } from '$lib/graphql/operations';
 
 	interface Props {
 		accountId: string;
@@ -20,7 +21,7 @@
 		async () =>
 			await fetch(`/api/accounts/${accountId}`, { method: 'GET' })
 				.then((r) => r.json())
-				.then((j) => j as GetAccountCode$result['maccasPointsByAccountId']),
+				.then((j) => j as ResultOf<typeof GetAccountCode>['maccasPointsByAccountId']),
 
 		{
 			onError: () => {
@@ -38,7 +39,7 @@
 		async () =>
 			await fetch(`/api/accounts/${accountId}`, { method: 'GET' })
 				.then((r) => r.json())
-				.then((j) => j as GetAccountCode$result['maccasPointsByAccountId']),
+				.then((j) => j as ResultOf<typeof GetAccountCode>['maccasPointsByAccountId']),
 		{
 			onError: () => {
 				code.update(() => 'Something went wrong');

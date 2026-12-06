@@ -1,4 +1,5 @@
-import { GetPointsStore } from '$houdini';
+import { GetPoints } from '$lib/graphql/operations';
+import { request } from '$lib/server/graphql';
 
 export const load = async (event) => {
 	const showPoints = await event.parent().then((p) => p.showPoints);
@@ -6,13 +7,7 @@ export const load = async (event) => {
 		return { points: Promise.resolve([] as const) };
 	}
 
-	const index = new GetPointsStore();
-	const data = index.fetch({
-		event,
-		variables: {
-			minimumCurrentPoints: 2500
-		}
-	});
+	const data = request(event, GetPoints, { minimumCurrentPoints: 2500 });
 
 	return {
 		points: data.then((c) => c.data?.maccasPoints)

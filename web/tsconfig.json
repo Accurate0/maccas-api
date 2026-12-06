@@ -10,11 +10,15 @@
 		"sourceMap": true,
 		"strict": true,
 		"moduleResolution": "bundler",
-		"moduleDetection": "force",
-		"rootDirs": [".", "./.svelte-kit/types", "./.houdini/types"],
+		"rootDirs": [".", "./.svelte-kit/types"],
 		"plugins": [
 			{
 				"name": "typescript-svelte-plugin"
+			},
+			{
+				"name": "gql.tada/ts-plugin",
+				"schema": "./schema.graphql",
+				"tadaOutputLocation": "./src/lib/graphql/graphql-env.d.ts"
 			}
 		]
 	}

@@ -2,7 +2,8 @@
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
 	import { Button } from '$lib/components/ui/button';
-	import type { LocationByCoordinates$result, LocationByText$result } from '$houdini';
+	import type { ResultOf } from '$lib/graphql';
+	import type { LocationByCoordinates, LocationByText } from '$lib/graphql/operations';
 	import { toast } from 'svelte-sonner';
 	import { scale, slide } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
@@ -43,7 +44,7 @@
 			method: 'GET'
 		});
 
-		options = (await response.json()) as LocationByText$result['maccasLocation']['text'];
+		options = (await response.json()) as ResultOf<typeof LocationByText>['maccasLocation']['text'];
 		disabled = false;
 	};
 
@@ -68,8 +69,9 @@
 							method: 'GET'
 						});
 
-						options =
-							(await response.json()) as LocationByCoordinates$result['maccasLocation']['coordinate'];
+						options = (await response.json()) as ResultOf<
+							typeof LocationByCoordinates
+						>['maccasLocation']['coordinate'];
 						disabled = false;
 					},
 					(err: GeolocationPositionError) => {

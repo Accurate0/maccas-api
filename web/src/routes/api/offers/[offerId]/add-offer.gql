@@ -1,6 +1,0 @@
-mutation AddOffer($offerPropositionId: Int!, $storeId: String!) {
-	maccasAddOffer(input: { offerPropositionId: $offerPropositionId, storeId: $storeId }) {
-		id
-		code
-	}
-}

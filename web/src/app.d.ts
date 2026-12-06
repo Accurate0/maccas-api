@@ -12,9 +12,6 @@ declare global {
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}
-		// houdini's session type, augmented through interface merging
-		// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-		interface Session extends DbSession {}
 	}
 }
 

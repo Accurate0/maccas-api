@@ -1,16 +1,10 @@
 import { prisma } from '$lib/server/prisma';
-import type { Handle, ServerInit } from '@sveltejs/kit';
-import { setSession } from '$houdini';
+import type { Handle } from '@sveltejs/kit';
 import { SessionId } from '$lib/server/session';
 import '$lib/server/featureflag';
 import opentelemetry, { SpanKind, SpanStatusCode } from '@opentelemetry/api';
 import { FeatureFlagClientFactory, type EvaluationContext } from '$lib/server/featureflag';
 import { env } from '$env/dynamic/private';
-import houdiniClient from './client';
-
-export const init: ServerInit = () => {
-	houdiniClient.url = `${env.API_BASE_URL}/graphql`;
-};
 
 export const handle: Handle = async ({ event, resolve }) => {
 	// don't query db for this... public images...
@@ -67,7 +61,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 					user_id: session.impersonatorUserId ?? session.userId
 				};
 				event.locals.session = session;
-				setSession(event, { ...session });
 			}
 
 			event.locals.featureFlagClient = FeatureFlagClientFactory.getClient({

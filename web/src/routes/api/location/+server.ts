@@ -1,4 +1,5 @@
-import { LocationByCoordinatesStore, LocationByTextStore, StoreByIdStore } from '$houdini';
+import { LocationByCoordinates, LocationByText, StoreById } from '$lib/graphql/operations';
+import { request } from '$lib/server/graphql';
 import { json } from '@sveltejs/kit';
 import { schema } from './schema';
 import { prisma } from '$lib/server/prisma';
@@ -7,11 +8,7 @@ export async function GET(event) {
 	const query = event.url.searchParams.get('query');
 
 	if (query) {
-		const store = new LocationByTextStore();
-		const { data } = await store.fetch({
-			event,
-			variables: { query }
-		});
+		const { data } = await request(event, LocationByText, { query });
 
 		return json(data?.maccasLocation.text ?? []);
 	}
@@ -20,8 +17,7 @@ export async function GET(event) {
 	const longitude = Number(event.url.searchParams.get('longitude'));
 
 	if (!isNaN(latitude) && !isNaN(longitude)) {
-		const store = new LocationByCoordinatesStore();
-		const { data } = await store.fetch({ event, variables: { latitude, longitude } });
+		const { data } = await request(event, LocationByCoordinates, { latitude, longitude });
 
 		return json(data?.maccasLocation.coordinate ?? []);
 	}
@@ -36,8 +32,7 @@ export async function POST(event) {
 		return new Response('Invalid body', { status: 400 });
 	}
 
-	const store = new StoreByIdStore();
-	const { data } = await store.fetch({ event, variables: { storeId: validatedBody.data.storeId } });
+	const { data } = await request(event, StoreById, { storeId: validatedBody.data.storeId });
 	const user = await prisma.user.findUniqueOrThrow({ where: { id: event.locals.session.userId } });
 	if (user.configId) {
 		await prisma.user.update({

@@ -1,9 +1,0 @@
-query LocationByText($query: String!) {
-	maccasLocation {
-		text(input: { query: $query }) {
-			name
-			storeNumber
-			address
-		}
-	}
-}

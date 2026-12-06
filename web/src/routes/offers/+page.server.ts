@@ -1,10 +1,8 @@
-import { GetOffersStore } from '$houdini';
+import { GetOffers } from '$lib/graphql/operations';
+import { request } from '$lib/server/graphql';
 
 export const load = async (event) => {
-	const index = new GetOffersStore();
-	const data = index.fetch({
-		event
-	});
+	const data = request(event, GetOffers);
 
 	return {
 		offers: data.then((c) => c.data?.maccasOffers),

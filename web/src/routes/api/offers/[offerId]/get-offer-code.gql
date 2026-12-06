@@ -1,5 +1,0 @@
-query GetOfferCode($id: UUID!, $storeId: String!) {
-	maccasOfferById(input: { id: $id, storeId: $storeId }) {
-		code
-	}
-}

@@ -1,7 +1,0 @@
-query StoreById($storeId: String!) {
-	maccasLocation {
-		storeId(input: { storeId: $storeId }) {
-			name
-		}
-	}
-}

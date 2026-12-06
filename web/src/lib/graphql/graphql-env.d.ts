@@ -1,0 +1,53 @@
+/* eslint-disable */
+/* prettier-ignore */
+
+export type introspection_types = {
+    'Boolean': unknown;
+    'Float': unknown;
+    'Int': unknown;
+    'MaccasAddOfferInput': { kind: 'INPUT_OBJECT'; name: 'MaccasAddOfferInput'; isOneOf: false; inputFields: [{ name: 'offerPropositionId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; }; defaultValue: null }, { name: 'storeId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasAddOfferResponse': { kind: 'OBJECT'; name: 'MaccasAddOfferResponse'; fields: { 'code': { name: 'code'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'id': { name: 'id'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; } }; }; };
+    'MaccasCoordinateSearchInput': { kind: 'INPUT_OBJECT'; name: 'MaccasCoordinateSearchInput'; isOneOf: false; inputFields: [{ name: 'lat'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Float'; ofType: null; }; }; defaultValue: null }, { name: 'lng'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Float'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasFilterInput': { kind: 'INPUT_OBJECT'; name: 'MaccasFilterInput'; isOneOf: false; inputFields: [{ name: 'minimumCurrentPoints'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasHealthResponse': { kind: 'OBJECT'; name: 'MaccasHealthResponse'; fields: { 'database': { name: 'database'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Boolean'; ofType: null; }; } }; 'recommendations': { name: 'recommendations'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Boolean'; ofType: null; }; } }; }; };
+    'MaccasLocation': { kind: 'OBJECT'; name: 'MaccasLocation'; fields: { 'address': { name: 'address'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'distance': { name: 'distance'; type: { kind: 'SCALAR'; name: 'Float'; ofType: null; } }; 'name': { name: 'name'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'storeNumber': { name: 'storeNumber'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; }; };
+    'MaccasOffer': { kind: 'OBJECT'; name: 'MaccasOffer'; fields: { 'categories': { name: 'categories'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; }; } }; 'count': { name: 'count'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; } }; 'creationDate': { name: 'creationDate'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'NaiveDateTime'; ofType: null; }; } }; 'description': { name: 'description'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'id': { name: 'id'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; } }; 'imageBasename': { name: 'imageBasename'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'imageUrl': { name: 'imageUrl'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'name': { name: 'name'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'offerPropositionId': { name: 'offerPropositionId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; } }; 'price': { name: 'price'; type: { kind: 'SCALAR'; name: 'Float'; ofType: null; } }; 'recommendationScore': { name: 'recommendationScore'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Float'; ofType: null; }; } }; 'shortName': { name: 'shortName'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; 'validFrom': { name: 'validFrom'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'NaiveDateTime'; ofType: null; }; } }; 'validTo': { name: 'validTo'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'NaiveDateTime'; ofType: null; }; } }; }; };
+    'MaccasOfferByIdInput': { kind: 'INPUT_OBJECT'; name: 'MaccasOfferByIdInput'; isOneOf: false; inputFields: [{ name: 'id'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; }; defaultValue: null }, { name: 'storeId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasOfferByIdResponse': { kind: 'OBJECT'; name: 'MaccasOfferByIdResponse'; fields: { 'code': { name: 'code'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; } }; }; };
+    'MaccasPoints': { kind: 'OBJECT'; name: 'MaccasPoints'; fields: { 'accountId': { name: 'accountId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; } }; 'code': { name: 'code'; type: { kind: 'SCALAR'; name: 'String'; ofType: null; } }; 'currentPoints': { name: 'currentPoints'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; } }; 'lifetimePoints': { name: 'lifetimePoints'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'Int'; ofType: null; }; } }; }; };
+    'MaccasQueriedLocation': { kind: 'OBJECT'; name: 'MaccasQueriedLocation'; fields: { 'coordinate': { name: 'coordinate'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasLocation'; ofType: null; }; }; }; } }; 'storeId': { name: 'storeId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasLocation'; ofType: null; }; } }; 'text': { name: 'text'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasLocation'; ofType: null; }; }; }; } }; }; };
+    'MaccasRemoveOfferInput': { kind: 'INPUT_OBJECT'; name: 'MaccasRemoveOfferInput'; isOneOf: false; inputFields: [{ name: 'id'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; }; defaultValue: null }, { name: 'storeId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasStoreIdInput': { kind: 'INPUT_OBJECT'; name: 'MaccasStoreIdInput'; isOneOf: false; inputFields: [{ name: 'storeId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; defaultValue: null }]; };
+    'MaccasTextSearchInput': { kind: 'INPUT_OBJECT'; name: 'MaccasTextSearchInput'; isOneOf: false; inputFields: [{ name: 'query'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; defaultValue: null }]; };
+    'Mutation': { kind: 'OBJECT'; name: 'Mutation'; fields: { 'maccasAddOffer': { name: 'maccasAddOffer'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasAddOfferResponse'; ofType: null; }; } }; 'maccasRemoveOffer': { name: 'maccasRemoveOffer'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'UUID'; ofType: null; }; } }; }; };
+    'NaiveDateTime': unknown;
+    'Query': { kind: 'OBJECT'; name: 'Query'; fields: { '_service': { name: '_service'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: '_Service'; ofType: null; }; } }; 'maccasCategories': { name: 'maccasCategories'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'SCALAR'; name: 'String'; ofType: null; }; }; }; } }; 'maccasHealth': { name: 'maccasHealth'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasHealthResponse'; ofType: null; }; } }; 'maccasLocation': { name: 'maccasLocation'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasQueriedLocation'; ofType: null; }; } }; 'maccasOfferById': { name: 'maccasOfferById'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasOfferByIdResponse'; ofType: null; }; } }; 'maccasOffers': { name: 'maccasOffers'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasOffer'; ofType: null; }; }; }; } }; 'maccasPoints': { name: 'maccasPoints'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasPoints'; ofType: null; }; }; }; } }; 'maccasPointsByAccountId': { name: 'maccasPointsByAccountId'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasPoints'; ofType: null; }; } }; 'maccasRecommendations': { name: 'maccasRecommendations'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasOffer'; ofType: null; }; }; }; } }; 'maccasUpcomingOffers': { name: 'maccasUpcomingOffers'; type: { kind: 'NON_NULL'; name: never; ofType: { kind: 'LIST'; name: never; ofType: { kind: 'NON_NULL'; name: never; ofType: { kind: 'OBJECT'; name: 'MaccasOffer'; ofType: null; }; }; }; } }; }; };
+    'String': unknown;
+    'UUID': unknown;
+    '_Any': unknown;
+    '_Service': { kind: 'OBJECT'; name: '_Service'; fields: { 'sdl': { name: 'sdl'; type: { kind: 'SCALAR'; name: 'String'; ofType: null; } }; }; };
+};
+
+/** An IntrospectionQuery representation of your schema.
+ *
+ * @remarks
+ * This is an introspection of your schema saved as a file by GraphQLSP.
+ * It will automatically be used by `gql.tada` to infer the types of your GraphQL documents.
+ * If you need to reuse this data or update your `scalars`, update `tadaOutputLocation` to
+ * instead save to a .ts instead of a .d.ts file.
+ */
+export type introspection = {
+	name: never;
+	query: 'Query';
+	mutation: 'Mutation';
+	subscription: never;
+	types: introspection_types;
+};
+
+import * as gqlTada from 'gql.tada';
+
+declare module 'gql.tada' {
+	interface setupSchema {
+		introspection: introspection;
+	}
+}

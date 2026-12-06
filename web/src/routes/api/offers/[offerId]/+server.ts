@@ -1,4 +1,5 @@
-import { AddOfferStore, GetOfferCodeStore, RemoveOfferStore } from '$houdini';
+import { AddOffer, GetOfferCode, RemoveOffer } from '$lib/graphql/operations';
+import { request } from '$lib/server/graphql';
 import { prisma } from '$lib/server/prisma';
 import { json } from '@sveltejs/kit';
 
@@ -17,10 +18,9 @@ export async function GET(event) {
 		where: { id: locals.session.userId },
 		include: { config: true }
 	});
-	const store = new GetOfferCodeStore();
-	const { data } = await store.fetch({
-		event,
-		variables: { id: offerId, storeId: user.config?.storeId ?? 'must be set' }
+	const { data } = await request(event, GetOfferCode, {
+		id: offerId,
+		storeId: user.config?.storeId ?? 'must be set'
 	});
 
 	if (!data?.maccasOfferById.code) {
@@ -44,14 +44,10 @@ export async function POST(event) {
 		where: { id: locals.session.userId },
 		include: { config: true }
 	});
-	const store = new AddOfferStore();
-	const { data } = await store.mutate(
-		{
-			offerPropositionId: Number(offerId),
-			storeId: user.config?.storeId ?? 'must be set'
-		},
-		{ event }
-	);
+	const { data } = await request(event, AddOffer, {
+		offerPropositionId: Number(offerId),
+		storeId: user.config?.storeId ?? 'must be set'
+	});
 
 	if (!data?.maccasAddOffer.code) {
 		return new Response(null, { status: 500 });
@@ -70,14 +66,10 @@ export async function DELETE(event) {
 		where: { id: locals.session.userId },
 		include: { config: true }
 	});
-	const store = new RemoveOfferStore();
-	const { data } = await store.mutate(
-		{
-			id: offerId,
-			storeId: user.config?.storeId ?? 'must be set'
-		},
-		{ event }
-	);
+	const { data } = await request(event, RemoveOffer, {
+		id: offerId,
+		storeId: user.config?.storeId ?? 'must be set'
+	});
 
 	if (!data?.maccasRemoveOffer) {
 		return new Response(null, { status: 500 });

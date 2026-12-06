@@ -1,3 +1,0 @@
-mutation RemoveOffer($id: UUID!, $storeId: String!) {
-	maccasRemoveOffer(input: { id: $id, storeId: $storeId })
-}

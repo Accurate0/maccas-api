@@ -1,5 +1,0 @@
-query GetAccountCode($accountId: UUID!, $storeId: String!) {
-	maccasPointsByAccountId(accountId: $accountId, storeId: $storeId) {
-		code
-	}
-}

@@ -1,4 +1,5 @@
-import { GetAccountCodeStore } from '$houdini';
+import { GetAccountCode } from '$lib/graphql/operations';
+import { request } from '$lib/server/graphql';
 import { prisma } from '$lib/server/prisma.js';
 import { Role } from '$lib/server/generated/prisma/client';
 import { json } from '@sveltejs/kit';
@@ -27,8 +28,7 @@ export async function GET(event) {
 		return new Response(null, { status: 403 });
 	}
 
-	const store = new GetAccountCodeStore();
-	const { data } = await store.fetch({ event, variables: { accountId, storeId: config.storeId } });
+	const { data } = await request(event, GetAccountCode, { accountId, storeId: config.storeId });
 	if (!data?.maccasPointsByAccountId.code) {
 		return new Response(null, { status: 500 });
 	}
