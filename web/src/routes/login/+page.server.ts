@@ -2,13 +2,13 @@ import { prisma } from '$lib/server/prisma';
 import type { Actions } from './$types';
 import { z } from 'zod';
 import bcrypt from 'bcrypt';
-import { NotificationType, Priority, Role } from '@prisma/client';
+import { NotificationType, Priority, Role } from '$lib/server/generated/prisma/client';
 import { fail, redirect } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { setError, superValidate } from 'sveltekit-superforms/server';
 import { RateLimiter } from '$lib/server/ratelimiter';
 import { schema } from './schema';
-import { zod } from 'sveltekit-superforms/adapters';
+import { zod4 } from 'sveltekit-superforms/adapters';
 import { createSession, SessionId } from '$lib/server/session';
 
 export type LoginState = {
@@ -35,14 +35,14 @@ const roleMap = {
 
 export const load = async (event) => {
 	await RateLimiter.cookieLimiter?.preflight(event);
-	const form = await superValidate(zod(schema));
+	const form = await superValidate(zod4(schema));
 	return { form };
 };
 
 export const actions = {
 	default: async (event) => {
 		const { request, fetch, cookies } = event;
-		const form = await superValidate(request, zod(schema));
+		const form = await superValidate(request, zod4(schema));
 
 		const { limited, retryAfter } = await RateLimiter.check(event);
 		console.log(`Rate limiter check: ${event.getClientAddress()} ${limited}`);

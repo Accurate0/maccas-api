@@ -8,8 +8,8 @@ edition = "2024"
 [dependencies]
 axum = { workspace = true }
 async-graphql = { workspace = true }
-async-graphql-axum = "7.0.17"
-axum-tracing-opentelemetry = "0.33.0"
+async-graphql-axum = "7.2.1"
+axum-tracing-opentelemetry = "0.39.0"
 geoutils = "0.5.1"
 async-trait = { workspace = true }
 anyhow = { workspace = true }
@@ -19,11 +19,9 @@ actix-web = "4"
 futures = { workspace = true }
 futures-util = { workspace = true }
 tracing-futures = { workspace = true }
-actix-cors = "0.7.1"
 tower-http = { workspace = true }
 serde_json = { workspace = true }
 chrono = { workspace = true }
-cron = { workspace = true }
 sea-orm = { workspace = true }
 tracing-subscriber = { workspace = true }
 tracing = { workspace = true }
@@ -38,36 +36,35 @@ uuid = { workspace = true }
 converters = { workspace = true }
 libmaccas = { workspace = true }
 reqwest = { workspace = true }
-jsonwebtoken = { version = "11", features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 reqwest-middleware = { workspace = true }
 open-feature = { workspace = true }
 itertools = { workspace = true }
 rand = { workspace = true }
 places = { workspace = true }
 state = "0.6.0"
-actix-web-opentelemetry = "0.22.0"
-rust-s3 = "0.37.0"
-image = "0.25.6"
+rust-s3 = "0.39.0"
+image = "0.25.10"
 sensordata = { workspace = true }
 imap = { version = "3.0.0-alpha.15", features = ["native-tls"] }
-mailparse = "0.16.1"
-regex = "1.11.1"
+mailparse = "0.19.0"
+regex = "1.13.2"
 
 opentelemetry = { workspace = true }
 opentelemetry_sdk = { workspace = true }
 tracing-opentelemetry = { workspace = true }
-twilight-model = "0.17.0"
-twilight-util = { version = "0.17.0", features = ["builder"] }
-pgmq = "0.32.0"
+twilight-model = "0.18.0"
+twilight-util = { version = "0.18.0", features = ["builder"] }
+pgmq = "0.33.7"
 strum = { version = "0.28.0", features = ["derive"] }
 
-prost = "0.14.1"
-prost-types = "0.14.1"
-redis = { version = "0.32.5", features = ["aio", "tokio-comp", "connection-manager"] }
-deadpool-redis = "0.23.0"
+prost = "0.14.6"
+prost-types = "0.14.6"
+redis = { version = "1.8.4", features = ["aio", "tokio-comp", "connection-manager"] }
+deadpool-redis = "0.23.1"
 
 [build-dependencies]
-prost-build = "0.14.1"
+prost-build = "0.14.6"
 
 [lib]
 name = "api"

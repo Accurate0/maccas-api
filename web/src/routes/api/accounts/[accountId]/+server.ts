@@ -1,6 +1,6 @@
 import { GetAccountCodeStore } from '$houdini';
 import { prisma } from '$lib/server/prisma.js';
-import { Role } from '@prisma/client';
+import { Role } from '$lib/server/generated/prisma/client';
 import { json } from '@sveltejs/kit';
 
 export type AddOfferResponse = {

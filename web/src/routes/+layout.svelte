@@ -1,8 +1,9 @@
 <script lang="ts">
 	import '@fontsource-variable/open-sans';
-	import '../app.pcss';
+	import '../app.css';
 
 	import { goto, onNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { Toaster } from 'svelte-sonner';
 	import { page } from '$app/stores';
 	import * as Tabs from '$lib/components/ui/tabs';
@@ -59,11 +60,11 @@
 	<meta name="twitter:image" content="/og.png" />
 </svelte:head>
 
-<Toaster richColors theme={$mode} />
+<Toaster richColors theme={mode.current} />
 <ModeWatcher />
 
 <h2 class="m-4 mb-1 p-1 text-3xl font-bold tracking-tight">
-	<a href="/">Maccas</a>
+	<a href={resolve('/')}>Maccas</a>
 </h2>
 <div class="flex h-full justify-center">
 	{#if !$data.hideAll}
@@ -72,29 +73,35 @@
 	<QueryClientProvider client={queryClient}>
 		<div class="w-full">
 			<div class="flex justify-between align-baseline">
-				<Tabs.Root value={$page.route.id?.replace('/', '') ?? undefined}>
+				<Tabs.Root value={$page.route.id?.replace('/', '') ?? ''}>
 					{#if !$data.hideAll}
 						<Tabs.List class="m-4 mb-0">
-							<Tabs.Trigger on:click={() => goto('/offers')} value="offers">Offers</Tabs.Trigger>
+							<Tabs.Trigger onclick={() => goto(resolve('/offers'))} value="offers">
+								Offers
+							</Tabs.Trigger>
 							{#if $data.showPoints}
-								<Tabs.Trigger on:click={() => goto('/points')} value="points">Points</Tabs.Trigger>
+								<Tabs.Trigger onclick={() => goto(resolve('/points'))} value="points">
+									Points
+								</Tabs.Trigger>
 							{/if}
-							<Tabs.Trigger on:click={() => goto('/location')} value="location">
+							<Tabs.Trigger onclick={() => goto(resolve('/location'))} value="location">
 								Location
 							</Tabs.Trigger>
 							{#if $data.isAdmin}
-								<Tabs.Trigger on:click={() => goto('/admin')} value="admin">Admin</Tabs.Trigger>
+								<Tabs.Trigger onclick={() => goto(resolve('/admin'))} value="admin">
+									Admin
+								</Tabs.Trigger>
 							{/if}
 						</Tabs.List>
 					{/if}
 				</Tabs.Root>
 				<div class="m-4 mb-0">
-					<Button on:click={toggleMode} variant="outline" size="icon">
+					<Button onclick={toggleMode} variant="outline" size="icon">
 						<Sun
-							class="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0"
+							class="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
 						/>
 						<Moon
-							class="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"
+							class="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
 						/>
 						<span class="sr-only">Toggle theme</span>
 					</Button>

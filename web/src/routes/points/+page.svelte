@@ -30,9 +30,9 @@
 
 <div class="grid grid-flow-row gap-4">
 	{#await data.points then pointsList}
-		{#each pointsList ?? [] as { currentPoints, accountId }}
+		{#each pointsList ?? [] as { currentPoints, accountId } (accountId)}
 			<Card.Root
-				on:click={() => {
+				onclick={() => {
 					addAccount(accountId);
 				}}
 			>

@@ -1,8 +1,8 @@
-import type { Role } from '@prisma/client';
+import type { Role } from '$lib/server/generated/prisma/client';
 import { randomBytes } from 'crypto';
 import jwt from 'jsonwebtoken';
 import { prisma } from './prisma';
-import { env } from '$env/dynamic/private';
+import { requireEnv } from './env';
 
 export const SessionId = 'session-id';
 
@@ -14,7 +14,7 @@ export const createSession = async (
 	const sessionId = randomBytes(64).toString('base64');
 	const sevenDaysInMs = 604800000;
 	const expires = new Date(Date.now() + sevenDaysInMs);
-	const accessToken = jwt.sign({ userId, sessionId, role }, env.AUTH_SECRET, {
+	const accessToken = jwt.sign({ userId, sessionId, role }, requireEnv('AUTH_SECRET'), {
 		expiresIn: sevenDaysInMs / 1000,
 		issuer: 'Maccas Web',
 		audience: 'Maccas API',

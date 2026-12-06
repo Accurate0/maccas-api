@@ -8,5 +8,7 @@ allowBuilds:
   prisma: true
   '@prisma/client': true
   '@sveltejs/kit': true
+  houdini-core: true
+  houdini-svelte: true
 minimumReleaseAgeExclude:
   - '@accurate0/*'

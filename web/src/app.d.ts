@@ -1,6 +1,6 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
-import { Session as DbSession } from '@prisma/client';
+import type { Session as DbSession } from '$lib/server/generated/prisma/client';
 import { Client } from '@openfeature/server-sdk';
 declare global {
 	namespace App {
@@ -12,6 +12,8 @@ declare global {
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}
+		// houdini's session type, augmented through interface merging
+		// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 		interface Session extends DbSession {}
 	}
 }

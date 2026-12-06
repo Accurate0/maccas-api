@@ -9,11 +9,11 @@
 	import { slide } from 'svelte/transition';
 	import { isFuture, isPast, parseJSON, formatDistanceToNow, differenceInHours } from 'date-fns';
 	import * as Select from '$lib/components/ui/select';
-	import type { Selected } from 'bits-ui';
 	import { ChevronDown, ChevronUp } from 'radix-icons-svelte';
 	import { Button } from '$lib/components/ui/button';
 	import DealCode from '$lib/components/deal-code.svelte';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	interface Props {
 		data: PageData;
@@ -37,13 +37,13 @@
 		$offerState = $offerState;
 	};
 
-	const defaultSelected: Selected<string>[] = [];
+	let selectedFilters = $state<string[]>([]);
 
-	const modifyFilter = (selected: Selected<string>[] | undefined) => {
-		if (selected?.length === 0) {
+	const modifyFilter = (selected: string[]) => {
+		if (selected.length === 0) {
 			filters.set(undefined);
 		} else {
-			filters.set(selected?.map((s) => s.value));
+			filters.set(selected);
 		}
 	};
 
@@ -86,10 +86,10 @@
 <div class="grid grid-flow-row gap-4">
 	{#await Promise.all([data.offers, data.categories])}
 		<div class="flex flex-row gap-2">
-			<Skeleton class="h-[48px] w-full rounded-sm" />
-			<Skeleton class="h-12 min-w-12 rounded-sm" />
+			<Skeleton class="h-[48px] w-full rounded-xs" />
+			<Skeleton class="h-12 min-w-12 rounded-xs" />
 		</div>
-		{#each Array(30) as _}
+		{#each Array(30), i (i)}
 			<Card.Root>
 				<div class="flex">
 					<Card.Header class="grid w-full">
@@ -104,18 +104,14 @@
 		{/each}
 	{:then [offersList, categories]}
 		<div class="flex flex-row gap-2">
-			<Select.Root
-				selected={defaultSelected}
-				multiple
-				closeOnOutsideClick
-				closeOnEscape
-				onSelectedChange={(e) => modifyFilter(e)}
-			>
+			<Select.Root type="multiple" bind:value={selectedFilters} onValueChange={modifyFilter}>
 				<Select.Trigger class="grid h-12 grid-flow-col">
-					<Select.Value placeholder="Filter by type" />
+					<span class={selectedFilters.length === 0 ? 'text-muted-foreground' : ''}>
+						{selectedFilters.length === 0 ? 'Filter by type' : selectedFilters.join(', ')}
+					</span>
 				</Select.Trigger>
 				<Select.Content>
-					{#each (categories ?? []).sort((a, b) => a.localeCompare(b)) as category}
+					{#each (categories ?? []).sort((a, b) => a.localeCompare(b)) as category (category)}
 						<Select.Item value={category}>{category}</Select.Item>
 					{/each}
 					<Select.Item value="Other">Other</Select.Item>
@@ -123,7 +119,7 @@
 			</Select.Root>
 			<div>
 				<Button
-					on:click={() => (sortByAsc = !sortByAsc)}
+					onclick={() => (sortByAsc = !sortByAsc)}
 					variant="outline"
 					size="icon"
 					class="h-12 w-12"
@@ -158,10 +154,10 @@
 			{@const isNew = isOfferNew({ validFrom })}
 			{#if matchesFilter}
 				<Card.Root
-					on:click={async () => {
+					onclick={async () => {
 						if (!userConfig) {
 							toast.error('A store location must be set');
-							await goto('/location');
+							await goto(resolve('/location'));
 						}
 
 						if (($offerState[shortName]?.length ?? 0) < count) {
@@ -172,9 +168,9 @@
 				>
 					<div class="grid grid-flow-col justify-between">
 						<Card.Header class="grid justify-between pr-0">
-							<Card.Title class="max-w-[12rem] overflow-hidden text-ellipsis"
-								>{shortName}</Card.Title
-							>
+							<Card.Title class="max-w-[12rem] overflow-hidden text-ellipsis">
+								{shortName}
+							</Card.Title>
 							<Card.Description class="mt-0">
 								{#if validInFuture}
 									Active

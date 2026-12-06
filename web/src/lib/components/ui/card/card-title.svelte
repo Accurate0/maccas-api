@@ -1,26 +1,19 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { cn } from '$lib/utils';
-	import type { HeadingLevel } from '.';
+	import { cn, type WithElementRef } from '$lib/utils.js';
 
-	type $$Props = HTMLAttributes<HTMLHeadingElement> & {
-		tag?: HeadingLevel;
-	};
-
-	interface Props {
-		class?: $$Props['class'];
-		tag?: $$Props['tag'];
-		children?: import('svelte').Snippet;
-		[key: string]: any;
-	}
-
-	let { class: className = undefined, tag = 'h3', children, ...rest }: Props = $props();
+	let {
+		ref = $bindable(null),
+		class: className,
+		children,
+		...restProps
+	}: WithElementRef<HTMLAttributes<HTMLHeadingElement>> = $props();
 </script>
 
-<svelte:element
-	this={tag}
-	class={cn('font-semibold leading-none tracking-tight', className)}
-	{...rest}
+<h3
+	bind:this={ref}
+	class={cn('leading-none font-semibold tracking-tight', className)}
+	{...restProps}
 >
 	{@render children?.()}
-</svelte:element>
+</h3>

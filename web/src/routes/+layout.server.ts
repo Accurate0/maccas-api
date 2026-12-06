@@ -1,5 +1,5 @@
 import { prisma } from '$lib/server/prisma';
-import { Role } from '@prisma/client';
+import { Role } from '$lib/server/generated/prisma/client';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async (event) => {
@@ -25,6 +25,6 @@ export const load: LayoutServerLoad = async (event) => {
 		showPoints: user.role.some((role) => role === Role.POINTS),
 		isAdmin,
 		config: user.config,
-		isUserActive: user.active,
+		isUserActive: user.active
 	};
 };

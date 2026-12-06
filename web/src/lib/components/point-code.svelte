@@ -55,29 +55,33 @@
 </script>
 
 {#if $getAccountCode.isLoading}
-	<Skeleton class="h-[54px] w-full rounded-sm bg-primary/50" />
+	<Skeleton class="h-[54px] w-full rounded-xs bg-primary/50" />
 {:else}
 	<div
-		class="flex flex-grow flex-row items-center justify-between rounded-sm bg-slate-700/10 p-3 text-center"
+		class="flex grow flex-row items-center justify-between rounded-xs bg-slate-700/10 p-3 text-center"
 	>
 		<div class="font-mono">{$refreshAccountCode.data?.code ?? $code}</div>
 		<div>
 			<Button
 				class="material-symbols-outlined cursor-pointer"
 				disabled={$getAccountCode.isLoading || $refreshAccountCode.isLoading}
-				on:click={async (e) => {
+				onclick={async (e) => {
 					e.stopPropagation();
 					await $refreshAccountCode.mutateAsync();
-				}}>refresh</Button
+				}}
 			>
+				refresh
+			</Button>
 			<Button
 				class="material-symbols-outlined cursor-pointer"
 				disabled={$getAccountCode.isLoading || $refreshAccountCode.isLoading}
-				on:click={async (e) => {
+				onclick={async (e) => {
 					e.stopPropagation();
 					removeSelf();
-				}}>close</Button
+				}}
 			>
+				close
+			</Button>
 		</div>
 	</div>
 {/if}

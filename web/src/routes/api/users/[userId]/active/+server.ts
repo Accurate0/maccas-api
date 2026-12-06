@@ -1,6 +1,6 @@
 import { prisma } from '$lib/server/prisma';
 import { validateAdminUser } from '$lib/server/validateAdminUser';
-import { NotificationType, Priority } from '@prisma/client';
+import { NotificationType, Priority } from '$lib/server/generated/prisma/client';
 
 export async function POST(event) {
 	const {

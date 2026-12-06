@@ -1,6 +1,6 @@
 import { prisma } from '$lib/server/prisma.js';
 import { env } from '$env/dynamic/private';
-import { Role } from '@prisma/client';
+import { Role } from '$lib/server/generated/prisma/client';
 import { redirect } from '@sveltejs/kit';
 
 interface EventsResponse {

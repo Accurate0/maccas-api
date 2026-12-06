@@ -1,47 +1,37 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
 	import { Select as SelectPrimitive } from 'bits-ui';
 	import { Check } from 'radix-icons-svelte';
-
-	type $$Props = SelectPrimitive.ItemProps;
-	type $$Events = Required<SelectPrimitive.ItemEvents>;
-
-	interface Props {
-		class?: $$Props['class'];
-		value: $$Props['value'];
-		label?: $$Props['label'];
-		disabled?: $$Props['disabled'];
-		children?: import('svelte').Snippet;
-		[key: string]: any;
-	}
+	import { cn, type WithoutChild } from '$lib/utils.js';
 
 	let {
-		class: className = undefined,
+		ref = $bindable(null),
+		class: className,
 		value,
-		label = undefined,
-		disabled = undefined,
-		children,
-		...rest
-	}: Props = $props();
+		label,
+		children: childrenProp,
+		...restProps
+	}: WithoutChild<SelectPrimitive.ItemProps> = $props();
 </script>
 
 <SelectPrimitive.Item
+	bind:ref
 	{value}
-	{disabled}
-	{label}
 	class={cn(
-		'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:opacity-50',
+		'relative flex w-full cursor-default items-center rounded-xs py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground',
 		className
 	)}
-	{...rest}
-	on:click
-	on:pointermove
-	on:focusin
+	{...restProps}
 >
-	<span class="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
-		<SelectPrimitive.ItemIndicator>
-			<Check class="h-4 w-4" />
-		</SelectPrimitive.ItemIndicator>
-	</span>
-	{@render children?.()}
+	{#snippet children({ selected, highlighted })}
+		<span class="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
+			{#if selected}
+				<Check class="h-4 w-4" />
+			{/if}
+		</span>
+		{#if childrenProp}
+			{@render childrenProp({ selected, highlighted })}
+		{:else}
+			{label || value}
+		{/if}
+	{/snippet}
 </SelectPrimitive.Item>

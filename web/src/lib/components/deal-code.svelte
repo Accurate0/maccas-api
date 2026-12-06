@@ -66,29 +66,33 @@
 </script>
 
 {#if $addOffer.isLoading}
-	<Skeleton class="h-[54px] w-full rounded-sm bg-primary/50" />
+	<Skeleton class="h-[54px] w-full rounded-xs bg-primary/50" />
 {:else}
 	<div
-		class="flex flex-grow flex-row items-center justify-between rounded-sm bg-slate-700/10 p-3 text-center"
+		class="flex grow flex-row items-center justify-between rounded-xs bg-slate-700/10 p-3 text-center"
 	>
 		<div class="font-mono">{$offerCode}</div>
 		<div>
 			<Button
 				class="material-symbols-outlined cursor-pointer"
 				disabled={$refreshOffer.isLoading || $removeOffer.isLoading}
-				on:click={async (e) => {
+				onclick={async (e) => {
 					e.stopPropagation();
 					await $refreshOffer.mutateAsync();
-				}}>refresh</Button
+				}}
 			>
+				refresh
+			</Button>
 			<Button
 				class="material-symbols-outlined cursor-pointer"
 				disabled={$removeOffer.isLoading || $refreshOffer.isLoading}
-				on:click={async (e) => {
+				onclick={async (e) => {
 					e.stopPropagation();
 					removeSelf();
-				}}>close</Button
+				}}
 			>
+				close
+			</Button>
 		</div>
 	</div>
 {/if}

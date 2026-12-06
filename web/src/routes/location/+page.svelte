@@ -123,7 +123,7 @@
 					placeholder="e.g. Armadale"
 					name="query"
 					bind:value={query}
-					on:keyup={async (e) => {
+					onkeyup={async (e) => {
 						if (e.key === 'Enter') {
 							await searchLocations();
 						}
@@ -137,7 +137,7 @@
 					aria-disabled={disabled}
 					variant="outline"
 					size="icon"
-					on:click={getLocation}
+					onclick={getLocation}
 				>
 					<Crosshair1 />
 					<span class="sr-only">Search by coordinates</span>
@@ -154,7 +154,7 @@
 								variant="outline"
 								disabled={optionsDisabled}
 								aria-disabled={optionsDisabled}
-								on:click={() => setLocation(location.storeNumber, location.name)}
+								onclick={() => setLocation(location.storeNumber, location.name)}
 							>
 								{location.name}
 								{#if location.distance}
@@ -169,6 +169,6 @@
 		{/if}
 	</Card.Content>
 	<Card.Footer>
-		<Button class="w-full" type="submit" on:click={searchLocations} {disabled}>Find</Button>
+		<Button class="w-full" type="submit" onclick={searchLocations} {disabled}>Find</Button>
 	</Card.Footer>
 </Card.Root>

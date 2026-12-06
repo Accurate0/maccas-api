@@ -1,5 +1,5 @@
 import { prisma } from '$lib/server/prisma';
-import { Role } from '@prisma/client';
+import { Role } from '$lib/server/generated/prisma/client';
 
 export async function validateAdminUser(userId: string) {
 	const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });

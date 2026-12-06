@@ -16,6 +16,7 @@
 	}
 
 	let { data }: Props = $props();
+	let selectedEvent = $state('');
 
 	const resetRateLimit = async () => {
 		const response = await fetch(`/api/ratelimit`, {
@@ -57,7 +58,7 @@
 	<Card.Root>
 		<Card.Header>Actions</Card.Header>
 		<Card.Content>
-			<Button on:click={resetRateLimit}>Reset rate limit</Button>
+			<Button onclick={resetRateLimit}>Reset rate limit</Button>
 		</Card.Content>
 	</Card.Root>
 
@@ -77,12 +78,14 @@
 				<h4 class="text-sm font-semibold">Events</h4>
 			</div>
 			<div class="m-4 flex">
-				<Select.Root>
+				<Select.Root type="single" bind:value={selectedEvent}>
 					<Select.Trigger class="mr-4">
-						<Select.Value placeholder="Event" />
+						<span class={selectedEvent ? '' : 'text-muted-foreground'}>
+							{selectedEvent || 'Event'}
+						</span>
 					</Select.Trigger>
 					<Select.Content>
-						{#each events as event}
+						{#each events as event (event)}
 							<Select.Item value={event}>
 								{event}
 							</Select.Item>
@@ -111,7 +114,7 @@
 			</div>
 
 			<div class="flex max-h-96 flex-col overflow-y-scroll">
-				{#each notifications as notification}
+				{#each notifications as notification (notification.id)}
 					<Alert.Root variant="default" class="m-4 mt-0 w-[inherit]">
 						{#if notification.priority === 'HIGH'}
 							<ExclamationTriangle class="h-4 w-4" />
@@ -129,7 +132,7 @@
 	{/await}
 
 	{#await data.users}
-		{#each Array(5) as _}
+		{#each Array(5), i (i)}
 			<Card.Root>
 				<div class="flex">
 					<Card.Header class="grid w-full">
@@ -142,7 +145,7 @@
 			</Card.Root>
 		{/each}
 	{:then users}
-		{#each users as user}
+		{#each users as user (user.id)}
 			<Card.Root>
 				<div class="flex">
 					<Card.Header class="grid w-full">
@@ -160,7 +163,7 @@
 						<Label for="active">Active</Label>
 					</Card.Header>
 					<Card.Header>
-						<Button id="become" on:click={() => become(user.id)}>Become</Button>
+						<Button id="become" onclick={() => become(user.id)}>Become</Button>
 					</Card.Header>
 				</div>
 			</Card.Root>

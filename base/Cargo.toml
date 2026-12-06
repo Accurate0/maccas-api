@@ -9,16 +9,14 @@ reqwest-middleware = { workspace = true }
 tracing = { workspace = true }
 tracing-opentelemetry = { workspace = true }
 reqwest-retry = { workspace = true }
-reqwest-tracing = { workspace = true, features = ["opentelemetry_0_30"] }
+reqwest-tracing = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-config = { workspace = true }
 sea-orm = { workspace = true }
 tokio = { workspace = true }
 tokio-util = { workspace = true }
 async-trait = { workspace = true }
-cron = { workspace = true }
 entity = { workspace = true }
 chrono = { workspace = true }
 futures = { workspace = true }
@@ -29,16 +27,15 @@ jwt = "0.16.0"
 hmac = "0.12.1"
 sha2 = "0.10.9"
 opentelemetry = { workspace = true }
-opentelemetry_sdk = { version = "0.31.0", features = ["rt-tokio"] }
-opentelemetry-stdout = { version = "0.31.0", features = ["trace"] }
-tracing-subscriber = "0.3.19"
-opentelemetry-otlp = { version = "0.31.0", features = [
+opentelemetry_sdk = { version = "0.32.0", features = ["rt-tokio"] }
+tracing-subscriber = "0.3.23"
+opentelemetry-otlp = { version = "0.32.0", features = [
     "http-proto",
+    "http-json",
     "reqwest-blocking-client",
     "logs",
     "reqwest-rustls",
 ] }
-opentelemetry-semantic-conventions = { version = "0.31.0", features = ["semconv_experimental"] }
-opentelemetry-appender-tracing = { version = "0.31.0" }
+opentelemetry-semantic-conventions = { version = "0.32.0", features = ["semconv_experimental"] }
 open-feature = { workspace = true }
 openfeature-provider = { git = "https://github.com/Accurate0/inf-k8s.git", branch = "main" }

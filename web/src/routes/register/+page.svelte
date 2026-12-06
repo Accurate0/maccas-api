@@ -8,6 +8,7 @@
 	import * as Alert from '$lib/components/ui/alert';
 	import { superForm } from 'sveltekit-superforms/client';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	interface Props {
 		data: PageData;
@@ -21,7 +22,7 @@
 
 	$effect(() => {
 		if ($message === 'Account created') {
-			goto('/');
+			goto(resolve('/'));
 		}
 	});
 </script>
@@ -73,10 +74,10 @@
 						<Alert.Root variant="destructive">
 							<ExclamationTriangle class="h-4 w-4" />
 							<Alert.Title>Error</Alert.Title>
-							{#each $errors?.username ?? [] as error}
+							{#each $errors?.username ?? [] as error (error)}
 								<Alert.Description>{error}</Alert.Description>
 							{/each}
-							{#each $errors?.password ?? [] as error}
+							{#each $errors?.password ?? [] as error (error)}
 								<Alert.Description>{error}</Alert.Description>
 							{/each}
 						</Alert.Root>

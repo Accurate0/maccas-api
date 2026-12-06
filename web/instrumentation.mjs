@@ -4,20 +4,18 @@ import { createAddHookMessageChannel } from 'import-in-the-middle';
 const { registerOptions, waitForAllMessagesAcknowledged } = createAddHookMessageChannel();
 register('import-in-the-middle/hook.mjs', import.meta.url, registerOptions);
 
-import opentelemetry from '@opentelemetry/sdk-node';
-import { Resource } from '@opentelemetry/resources';
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 import {
-	SEMRESATTRS_DEPLOYMENT_ENVIRONMENT,
-	SEMRESATTRS_SERVICE_NAME
+	ATTR_DEPLOYMENT_ENVIRONMENT_NAME,
+	ATTR_SERVICE_NAME
 } from '@opentelemetry/semantic-conventions';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
-import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-base';
-import primsa from '@prisma/instrumentation';
+import { BatchSpanProcessor } from '@opentelemetry/sdk-trace';
+import { PrismaInstrumentation } from '@prisma/instrumentation';
 import { GrpcInstrumentation } from '@opentelemetry/instrumentation-grpc';
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
 import { UndiciInstrumentation } from '@opentelemetry/instrumentation-undici';
-
-const { PrismaInstrumentation } = primsa;
 
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
 
@@ -25,13 +23,12 @@ const traceExporter = new OTLPTraceExporter({
 	url: process.env.OTEL_TRACING_URL
 });
 
-const otelSdk = new opentelemetry.NodeSDK({
-	resource: new Resource({
-		[SEMRESATTRS_SERVICE_NAME]: 'maccas-web',
-		[SEMRESATTRS_DEPLOYMENT_ENVIRONMENT]: NODE_ENV
+const otelSdk = new NodeSDK({
+	resource: resourceFromAttributes({
+		[ATTR_SERVICE_NAME]: 'maccas-web',
+		[ATTR_DEPLOYMENT_ENVIRONMENT_NAME]: NODE_ENV
 	}),
-	spanProcessors: [new BatchSpanProcessor(traceExporter)],
-	traceExporter,
+	spanProcessors: [new BatchSpanProcessor({ exporter: traceExporter })],
 	instrumentations: [
 		new PrismaInstrumentation(),
 		new GrpcInstrumentation(),

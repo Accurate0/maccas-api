@@ -45,11 +45,12 @@ pub fn external_tracer(name: &'static str) -> Tracer {
         .with_max_queue_size(20480)
         .build();
 
-    let span_exporter = opentelemetry_otlp::HttpExporterBuilder::default()
+    let span_exporter = opentelemetry_otlp::SpanExporter::builder()
+        .with_http()
         .with_protocol(Protocol::HttpJson)
         .with_endpoint(ingest_url)
         .with_timeout(Duration::from_secs(3))
-        .build_span_exporter()
+        .build()
         .unwrap();
 
     let tracer_provider = opentelemetry_sdk::trace::SdkTracerProvider::builder()

@@ -1,29 +1,49 @@
-<script lang="ts">
-	import { cn } from '$lib/utils';
-	import { badgeVariants, type Variant } from '.';
+<script lang="ts" module>
+	import { type VariantProps, tv } from 'tailwind-variants';
 
-	interface Props {
-		class?: string | undefined | null;
-		href?: string | undefined;
-		variant?: Variant;
-		children?: import('svelte').Snippet;
-		[key: string]: any;
-	}
+	export const badgeVariants = tv({
+		base: 'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors select-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden',
+		variants: {
+			variant: {
+				default:
+					'border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-primary/80',
+				secondary:
+					'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
+				destructive:
+					'border-transparent bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/80',
+				outline: 'text-foreground'
+			}
+		},
+		defaultVariants: {
+			variant: 'default'
+		}
+	});
+
+	export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
+</script>
+
+<script lang="ts">
+	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '$lib/utils.js';
 
 	let {
-		class: className = undefined,
-		href = undefined,
+		ref = $bindable(null),
+		href,
+		class: className,
 		variant = 'default',
 		children,
-		...rest
-	}: Props = $props();
+		...restProps
+	}: WithElementRef<HTMLAnchorAttributes> & {
+		variant?: BadgeVariant;
+	} = $props();
 </script>
 
 <svelte:element
 	this={href ? 'a' : 'span'}
+	bind:this={ref}
 	{href}
-	class={cn(badgeVariants({ variant, className }))}
-	{...rest}
+	class={cn(badgeVariants({ variant }), className)}
+	{...restProps}
 >
 	{@render children?.()}
 </svelte:element>

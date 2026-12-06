@@ -1,8 +1,8 @@
 use ::api::CreateEvent;
 use apalis::prelude::*;
-use apalis_cron::CronContext;
-use apalis_cron::CronStream;
-use apalis_cron::Schedule;
+use apalis_cron::CronScheduler;
+use apalis_cron::Tick;
+use cron::Schedule;
 use chrono::Local;
 use context::SchedulerContext;
 use event::send_event;
@@ -69,13 +69,18 @@ create_trigger_fn!(
 async fn main() -> anyhow::Result<()> {
     base::tracing::init("scheduler");
 
-    let refresh_worker = create_worker!("0 */2 * * * *", trigger_refresh);
-    let account_unlock_worker = create_worker!("0 0 0 * * *", trigger_account_unlock);
-    let categorise_offers_worker = create_worker!("0 0 0 * * *", trigger_categorise_offers);
+    let context = SchedulerContext::default();
+
+    let refresh_worker = create_worker!("0 */2 * * * *", trigger_refresh, context);
+    let account_unlock_worker = create_worker!("0 0 0 * * *", trigger_account_unlock, context);
+    let categorise_offers_worker =
+        create_worker!("0 0 0 * * *", trigger_categorise_offers, context);
     let generate_recommendations_worker =
-        create_worker!("0 0 * * * *", trigger_generate_recommendations);
-    let _create_account_worker = create_worker!("0 */15 * * * *", trigger_create_account);
-    let _activate_account_worker = create_worker!("0 */5 * * * *", trigger_activate_account);
+        create_worker!("0 0 * * * *", trigger_generate_recommendations, context);
+    let _create_account_worker =
+        create_worker!("0 */15 * * * *", trigger_create_account, context);
+    let _activate_account_worker =
+        create_worker!("0 */5 * * * *", trigger_activate_account, context);
 
     tracing::info!("scheduler started");
     Monitor::new()

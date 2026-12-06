@@ -10,7 +10,8 @@
 		"sourceMap": true,
 		"strict": true,
 		"moduleResolution": "bundler",
-		"rootDirs": [".", "./.svelte-kit/types", "./$houdini/types"],
+		"moduleDetection": "force",
+		"rootDirs": [".", "./.svelte-kit/types", "./.houdini/types"],
 		"plugins": [
 			{
 				"name": "typescript-svelte-plugin"

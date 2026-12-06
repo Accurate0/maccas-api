@@ -1,13 +1,11 @@
 generator client {
-    provider        = "prisma-client-js"
-    binaryTargets   = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
-    previewFeatures = ["tracing"]
+    provider     = "prisma-client"
+    output       = "../src/lib/server/generated/prisma"
+    moduleFormat = "esm"
 }
 
 datasource db {
-    provider  = "postgresql"
-    url       = env("DATABASE_URL")
-    directUrl = env("DIRECT_DATABASE_URL")
+    provider = "postgresql"
 }
 
 model User {

@@ -9,7 +9,8 @@ const config = {
 	kit: {
 		adapter: adapter({}),
 		alias: {
-			$houdini: './$houdini'
+			$houdini: './.houdini',
+			'$houdini/*': './.houdini/*'
 		}
 	}
 };

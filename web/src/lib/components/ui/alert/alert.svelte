@@ -1,22 +1,38 @@
-<script lang="ts">
-	import { cn } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	import { alertVariants, type Variant } from '.';
+<script lang="ts" module>
+	import { type VariantProps, tv } from 'tailwind-variants';
 
-	type $$Props = HTMLAttributes<HTMLDivElement> & {
-		variant?: Variant;
-	};
+	export const alertVariants = tv({
+		base: 'relative w-full rounded-lg border px-4 py-3 text-sm [&>svg]:absolute [&>svg]:top-4 [&>svg]:left-4 [&>svg]:text-foreground [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-7',
+		variants: {
+			variant: {
+				default: 'bg-background text-foreground',
+				destructive:
+					'border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive'
+			}
+		},
+		defaultVariants: {
+			variant: 'default'
+		}
+	});
 
-	interface Props {
-		class?: $$Props['class'];
-		variant?: $$Props['variant'];
-		children?: import('svelte').Snippet;
-		[key: string]: any;
-	}
-
-	let { class: className = undefined, variant = 'default', children, ...rest }: Props = $props();
+	export type AlertVariant = VariantProps<typeof alertVariants>['variant'];
 </script>
 
-<div class={cn(alertVariants({ variant }), className)} {...rest} role="alert">
+<script lang="ts">
+	import type { HTMLAttributes } from 'svelte/elements';
+	import { cn, type WithElementRef } from '$lib/utils.js';
+
+	let {
+		ref = $bindable(null),
+		class: className,
+		variant = 'default',
+		children,
+		...restProps
+	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
+		variant?: AlertVariant;
+	} = $props();
+</script>
+
+<div bind:this={ref} class={cn(alertVariants({ variant }), className)} {...restProps} role="alert">
 	{@render children?.()}
 </div>

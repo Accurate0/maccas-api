@@ -8,12 +8,15 @@
 	import * as Alert from '$lib/components/ui/alert';
 	import { superForm } from 'sveltekit-superforms/client';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	interface Props {
 		data: PageData;
 	}
 
 	let { data }: Props = $props();
+	// superForm only needs the initial form, it tracks later updates itself
+	// svelte-ignore state_referenced_locally
 	const { form, errors, submitting, enhance } = superForm(data.form, { taintedMessage: false });
 </script>
 
@@ -55,10 +58,10 @@
 						<Alert.Root variant="destructive">
 							<ExclamationTriangle class="h-4 w-4" />
 							<Alert.Title>Error</Alert.Title>
-							{#each $errors?.username ?? [] as error}
+							{#each $errors?.username ?? [] as error (error)}
 								<Alert.Description>{error}</Alert.Description>
 							{/each}
-							{#each $errors?.password ?? [] as error}
+							{#each $errors?.password ?? [] as error (error)}
 								<Alert.Description>{error}</Alert.Description>
 							{/each}
 						</Alert.Root>
@@ -68,12 +71,14 @@
 					<Button type="submit" disabled={$submitting} aria-disabled={$submitting}>Login</Button>
 					<Button
 						variant="outline"
-						on:click={async (e) => {
-							goto('/register');
+						onclick={async () => {
+							goto(resolve('/register'));
 						}}
 						disabled={$submitting}
-						aria-disabled={$submitting}>Register</Button
+						aria-disabled={$submitting}
 					>
+						Register
+					</Button>
 				</div>
 			</div>
 		</Card.Footer>

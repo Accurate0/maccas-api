@@ -1,7 +1,7 @@
 use crate::settings::Settings;
 use reqwest_middleware::ClientWithMiddleware;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct SchedulerContext {
     pub http_client: ClientWithMiddleware,
     pub settings: Settings,
