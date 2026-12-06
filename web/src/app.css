@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'material-symbols';
+/* in a layer so utilities (e.g. button text-sm/inline-flex) override it, as in tailwind v3 */
+@import 'material-symbols' layer(base);
 
 @custom-variant dark (&:is(.dark *));
 
