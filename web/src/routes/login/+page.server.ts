@@ -82,7 +82,7 @@ export const actions = {
 		if (existingUser) {
 			const isPasswordCorrect = await bcrypt.compare(
 				password,
-				existingUser.passwordHash.toString()
+				Buffer.from(existingUser.passwordHash).toString('utf8')
 			);
 
 			if (!isPasswordCorrect) {
