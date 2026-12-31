@@ -1,5 +1,6 @@
 use super::tracing::Untraced;
 use crate::auth::{AuthError, Authenticator, PASSPORT_HEADER};
+use crate::graphql::FinalSchema;
 use crate::types::{ApiState, AppError};
 use anyhow::Context;
 use async_graphql::{ServerError, http::GraphiQLSource};
@@ -16,6 +17,16 @@ pub async fn graphiql() -> impl IntoResponse {
 #[allow(unused)]
 pub struct ValidatedToken(pub String);
 pub struct ValidatedClaims(pub JwtClaims);
+
+async fn execute(schema: &FinalSchema, request: async_graphql::Request) -> GraphQLResponse {
+    let span = tracing::Span::current();
+    let response = schema.execute(request).await;
+    if let Some(error) = response.errors.iter().find(|e| !e.path.is_empty()) {
+        span.record("otel.status_code", "ERROR");
+        span.record("exception.message", error.message.as_str());
+    }
+    response.into()
+}
 
 fn unauthorized(message: impl Into<String>) -> GraphQLResponse {
     let mut response = async_graphql::Response::new(());
@@ -77,10 +88,7 @@ pub async fn graphql_handler(
             Ok(claims) => claims,
             Err(e) => return Ok(unauthorized(e.to_string())),
         };
-        return Ok(schema
-            .execute(req.into_inner().data(ValidatedClaims(claims)))
-            .await
-            .into());
+        return Ok(execute(&schema, req.into_inner().data(ValidatedClaims(claims))).await);
     }
 
     let token = match headers.get("Authorization") {
@@ -90,7 +98,7 @@ pub async fn graphql_handler(
 
     let Some(token) = token else {
         if cfg!(debug_assertions) {
-            return Ok(schema.execute(req.into_inner()).await.into());
+            return Ok(execute(&schema, req.into_inner()).await);
         }
 
         return Ok(unauthorized("Unauthorized request"));
@@ -103,14 +111,13 @@ pub async fn graphql_handler(
         tracing::info!("verified token with claims: {:?}", claims);
     }
 
-    Ok(schema
-        .execute(
-            req.into_inner()
-                .data(ValidatedToken(token))
-                .data(ValidatedClaims(claims)),
-        )
-        .await
-        .into())
+    Ok(execute(
+        &schema,
+        req.into_inner()
+            .data(ValidatedToken(token))
+            .data(ValidatedClaims(claims)),
+    )
+    .await)
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
