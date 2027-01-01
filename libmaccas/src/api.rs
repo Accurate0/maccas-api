@@ -83,7 +83,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/v1/security/auth/token
-    #[instrument(skip(self, client_secret), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn security_auth_token<A>(
         &self,
         client_secret: &A,
@@ -109,7 +109,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/exp/v1/customer/registration
-    #[instrument(skip(sensor_data, self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn customer_registration<A>(
         &self,
         request: &RegistrationRequest,
@@ -133,7 +133,7 @@ impl ApiClient {
     }
 
     // PUT https://ap-prod.api.mcd.com/exp/v1/customer/activation
-    #[instrument(skip(sensor_data, self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn put_customer_activation<A>(
         &self,
         request: &ActivationRequest,
@@ -157,7 +157,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/exp/v1/customer/activation
-    #[instrument(skip(sensor_data, self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn post_customer_activation<A>(
         &self,
         request: &ActivationRequest,
@@ -181,7 +181,7 @@ impl ApiClient {
     }
 
     // PUT https://ap-prod.api.mcd.com/exp/v1/customer/activateandsignin
-    #[instrument(skip(sensor_data, self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn activate_and_signin<A>(
         &self,
         request: &ActivateAndSignInRequest,
@@ -205,7 +205,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/exp/v1/customer/identity/email
-    #[instrument(skip(self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn identity_email<A>(
         &self,
         request: &EmailRequest,
@@ -229,7 +229,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/exp/v1/customer/login
-    #[instrument(skip(sensor_data, self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn customer_login<A, B, C, D>(
         &self,
         login_username: &A,
@@ -487,7 +487,7 @@ impl ApiClient {
     }
 
     // POST https://ap-prod.api.mcd.com/exp/v1/customer/login/refresh
-    #[instrument(skip(self), fields(statusCode))]
+    #[instrument(skip_all, fields(statusCode))]
     pub async fn customer_login_refresh<S>(
         &self,
         refresh_token: &S,
