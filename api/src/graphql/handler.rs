@@ -1,6 +1,6 @@
 use super::tracing::Untraced;
 use crate::auth::{AuthError, Authenticator, PASSPORT_HEADER};
-use crate::graphql::FinalSchema;
+use crate::graphql::{FinalSchema, rejection::is_rejection};
 use crate::types::{ApiState, AppError};
 use anyhow::Context;
 use async_graphql::{ServerError, http::GraphiQLSource};
@@ -21,7 +21,11 @@ pub struct ValidatedClaims(pub JwtClaims);
 async fn execute(schema: &FinalSchema, request: async_graphql::Request) -> GraphQLResponse {
     let span = tracing::Span::current();
     let response = schema.execute(request).await;
-    if let Some(error) = response.errors.iter().find(|e| !e.path.is_empty()) {
+    if let Some(error) = response
+        .errors
+        .iter()
+        .find(|e| !e.path.is_empty() && !is_rejection(e))
+    {
         span.record("otel.status_code", "ERROR");
         span.record("exception.message", error.message.as_str());
     }

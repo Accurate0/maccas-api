@@ -1,21 +1,25 @@
-use crate::{constants, http::get_proxied_maccas_http_client};
+use crate::{
+    constants,
+    http::{RetryProfile, get_proxied_maccas_http_client},
+};
 use entity::accounts;
 use reqwest::Proxy;
 use sea_orm::{
-    sea_query::{LockBehavior, LockType},
     ActiveModelTrait, DatabaseTransaction, EntityTrait, IntoActiveModel, QuerySelect, Set,
     TransactionTrait,
+    sea_query::{LockBehavior, LockType},
 };
 
 pub async fn get_activated_maccas_api_client(
     account: accounts::Model,
     proxy: Proxy,
     client_id: &str,
+    retries: RetryProfile,
     db: &DatabaseTransaction,
 ) -> Result<libmaccas::ApiClient, anyhow::Error> {
     let mut api_client = libmaccas::ApiClient::new(
         constants::mc_donalds::BASE_URL.to_owned(),
-        get_proxied_maccas_http_client(proxy)?,
+        get_proxied_maccas_http_client(proxy, retries)?,
         client_id.to_owned(),
     );
 

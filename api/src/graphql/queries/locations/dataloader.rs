@@ -47,6 +47,7 @@ impl Loader<LocationRequest> for LocationLoader {
             account_to_use,
             proxy,
             &self.settings.mcdonalds.client_id,
+            base::http::RetryProfile::Interactive,
             &account_lock_txn,
         )
         .await?;
@@ -138,6 +139,7 @@ impl Loader<String> for LocationLoader {
             account_to_use,
             proxy,
             &self.settings.mcdonalds.client_id,
+            base::http::RetryProfile::Interactive,
             &account_lock_txn,
         )
         .await?;

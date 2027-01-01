@@ -1,3 +1,4 @@
+use super::rejection::is_rejection;
 use async_graphql::{
     Response, ServerError, ServerResult, ValidationResult, Value, Variables,
     extensions::{
@@ -142,7 +143,7 @@ impl Extension for TracingExtension {
 
         let response = next.run(ctx, operation_name).instrument(span.clone()).await;
 
-        if let Some(error) = response.errors.first() {
+        if let Some(error) = response.errors.iter().find(|e| !is_rejection(e)) {
             record_error(&span, &error.message);
         }
 
@@ -182,6 +183,15 @@ impl Extension for TracingExtension {
 
         next.run(ctx, info)
             .inspect_err(|err| {
+                if is_rejection(err) {
+                    tracing::info!(
+                        target: "async_graphql::graphql",
+                        reason = %err.message,
+                        "rejected",
+                    );
+                    return;
+                }
+
                 tracing::error!(
                     target: "async_graphql::graphql",
                     error = %err.message,

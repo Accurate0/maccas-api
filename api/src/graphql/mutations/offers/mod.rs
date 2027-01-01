@@ -1,5 +1,9 @@
 use self::types::{AddOfferInput, AddOfferResponse, RemoveOfferInput};
-use crate::{event_manager::EventManager, graphql::ValidatedClaims, settings::Settings};
+use crate::{
+    event_manager::EventManager,
+    graphql::{ValidatedClaims, rejection::Rejection},
+    settings::Settings,
+};
 use anyhow::Context as _;
 use api::{CreateEvent, Event};
 use async_graphql::{Context, Object};
@@ -43,7 +47,7 @@ impl OffersMutation {
             if let Some(current_deal_count) = current_deal_count
                 && current_deal_count.count + 1 > Self::CONCURRENT_OFFERS_LIMIT
             {
-                return Err(async_graphql::Error::new("cannot have more offers active"));
+                return Err(Rejection::OfferLimitReached.error());
             }
         }
 
@@ -64,7 +68,7 @@ impl OffersMutation {
             .find_also_related(accounts::Entity)
             .one(db)
             .await?
-            .context("No offer found for this id")?;
+            .ok_or_else(|| Rejection::OfferUnavailable.error())?;
 
         let account = account.context("Must find related account")?;
 
@@ -89,6 +93,7 @@ impl OffersMutation {
             account,
             proxy,
             &settings.mcdonalds.client_id,
+            base::http::RetryProfile::Interactive,
             &account_lock_txn,
         )
         .await?;
@@ -96,7 +101,11 @@ impl OffersMutation {
 
         let deal_stack_response = api_client
             .add_to_offers_dealstack(&offer.offer_proposition_id, OFFSET, &input.store_id)
-            .await?;
+            .await
+            .map_err(|error| match error.status() {
+                Some(status) if status.as_u16() == 404 => Rejection::OfferUnavailable.error(),
+                _ => error.into(),
+            })?;
 
         let deal_stack_response = deal_stack_response
             .body
@@ -201,6 +210,7 @@ impl OffersMutation {
             account,
             proxy,
             &settings.mcdonalds.client_id,
+            base::http::RetryProfile::Interactive,
             &account_lock_txn,
         )
         .await?;

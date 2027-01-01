@@ -45,6 +45,7 @@ pub async fn cleanup(
             account,
             proxy,
             &settings.mcdonalds.client_id,
+            base::http::RetryProfile::Background,
             &account_lock_txn,
         )
         .await?;

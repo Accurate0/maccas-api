@@ -10,6 +10,7 @@ use async_graphql::{EmptySubscription, MergedObject, Schema, SchemaBuilder};
 mod handler;
 pub mod mutations;
 pub mod queries;
+pub mod rejection;
 pub mod tracing;
 pub use handler::*;
 pub mod guard;

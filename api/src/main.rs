@@ -60,7 +60,8 @@ async fn init_job_executor(
     let proxy = reqwest::Proxy::all(settings.proxy.url.clone())?
         .basic_auth(&settings.proxy.username, &settings.proxy.password);
 
-    let http_client = base::http::get_proxied_maccas_http_client(proxy)?;
+    let http_client =
+        base::http::get_proxied_maccas_http_client(proxy, base::http::RetryProfile::Background)?;
 
     let openai_api_client = openai::ApiClient::new(
         settings.openai_api_key.clone(),

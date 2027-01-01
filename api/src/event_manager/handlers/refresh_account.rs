@@ -25,7 +25,7 @@ pub async fn refresh_account(account_id: Uuid, em: EventManager) -> Result<(), H
 
     let proxy = reqwest::Proxy::all(settings.proxy.url.clone())?
         .basic_auth(&settings.proxy.username, &settings.proxy.password);
-    let http_client = get_proxied_maccas_http_client(proxy)?;
+    let http_client = get_proxied_maccas_http_client(proxy, base::http::RetryProfile::Background)?;
 
     let caching = em.try_get_state::<OfferDetailsCache>();
     let events_to_dispatch = shared::refresh_account(

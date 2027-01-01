@@ -8,7 +8,7 @@ export const load: LayoutServerLoad = async (event) => {
 		event.url.pathname === '/register' ||
 		event.url.pathname === '/inactive';
 
-	if (isLoginOrRegister) {
+	if (isLoginOrRegister || !event.locals.session) {
 		return {
 			hideAll: true
 		};

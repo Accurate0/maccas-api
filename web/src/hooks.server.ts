@@ -7,6 +7,10 @@ import { FeatureFlagClientFactory, type EvaluationContext } from '$lib/server/fe
 import { env } from '$env/dynamic/private';
 
 export const handle: Handle = async ({ event, resolve }) => {
+	if (event.url.pathname === '/favicon.ico') {
+		return new Response(null, { status: 308, headers: { location: '/favicon.png' } });
+	}
+
 	// don't query db for this... public images...
 	if (event.url.pathname.startsWith('/api/images') || event.url.pathname.startsWith('/favicon')) {
 		return await resolve(event);
@@ -72,7 +76,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 			if (response.ok || isRedirect) {
 				span.setStatus({ code: SpanStatusCode.OK });
-			} else {
+			} else if (response.status >= 500) {
 				span.setStatus({ code: SpanStatusCode.ERROR });
 			}
 

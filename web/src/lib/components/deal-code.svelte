@@ -15,17 +15,27 @@
 	let { offerId, id, removeSelf }: Props = $props();
 
 	const offerCode = writable('');
+
+	const parse = async <T,>(response: Response): Promise<T> => {
+		if (!response.ok) {
+			const body = await response.json().catch(() => null);
+			throw new Error(body?.message ?? 'Something went wrong');
+		}
+
+		return (await response.json()) as T;
+	};
+
+	const showError = (error: unknown) => {
+		offerCode.update(() => (error instanceof Error ? error.message : 'Something went wrong'));
+	};
+
 	const addOffer = useMutation(
 		// svelte-ignore state_referenced_locally
 		`add-${id}`,
 		async () =>
-			await fetch(`/api/offers/${offerId}`, { method: 'POST' }).then(
-				(r) => r.json() as Promise<AddOfferResponse>
-			),
+			await fetch(`/api/offers/${offerId}`, { method: 'POST' }).then(parse<AddOfferResponse>),
 		{
-			onError: () => {
-				offerCode.update(() => 'Something went wrong');
-			},
+			onError: showError,
 			onSuccess: (data) => {
 				offerCode.update(() => data.code);
 			}
@@ -43,12 +53,10 @@
 		`code-${id}`,
 		async () =>
 			await fetch(`/api/offers/${$addOffer.data?.id}`, { method: 'GET' }).then(
-				(r) => r.json() as Promise<Omit<AddOfferResponse, 'id'>>
+				parse<Omit<AddOfferResponse, 'id'>>
 			),
 		{
-			onError: () => {
-				offerCode.update(() => 'Something went wrong');
-			},
+			onError: showError,
 			onSuccess: (data) => {
 				offerCode.update(() => data.code);
 			}
@@ -75,10 +83,10 @@
 		<div>
 			<Button
 				class="material-symbols-outlined cursor-pointer"
-				disabled={$refreshOffer.isLoading || $removeOffer.isLoading}
-				onclick={async (e) => {
+				disabled={!$addOffer.data?.id || $refreshOffer.isLoading || $removeOffer.isLoading}
+				onclick={(e) => {
 					e.stopPropagation();
-					await $refreshOffer.mutateAsync();
+					$refreshOffer.mutate();
 				}}
 			>
 				refresh

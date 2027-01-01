@@ -26,6 +26,7 @@ pub async fn refresh_points(account_id: Uuid, em: EventManager) -> Result<(), Ha
         account,
         proxy,
         &settings.mcdonalds.client_id,
+        base::http::RetryProfile::Background,
         &account_lock_txn,
     )
     .await?;

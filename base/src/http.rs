@@ -83,16 +83,32 @@ pub enum HttpCreationError {
     ReqwestBuilderError(#[from] reqwest::Error),
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RetryProfile {
+    Interactive,
+    Background,
+}
+
+impl RetryProfile {
+    fn policy(self) -> ExponentialBackoff {
+        match self {
+            Self::Interactive => ExponentialBackoff::builder()
+                .retry_bounds(Duration::from_millis(200), Duration::from_secs(1))
+                .build_with_max_retries(3),
+            Self::Background => ExponentialBackoff::builder().build_with_max_retries(5),
+        }
+    }
+}
+
 pub fn get_proxied_maccas_http_client(
     proxy: Proxy,
+    retries: RetryProfile,
 ) -> Result<ClientWithMiddleware, HttpCreationError> {
-    let retry_policy = ExponentialBackoff::builder().build_with_max_retries(5);
-
     Ok(
         ClientBuilder::new(reqwest::ClientBuilder::new().proxy(proxy).build()?)
             .with_init(Extension(DisableOtelPropagation))
             .with(RetryTransientMiddleware::new_with_policy_and_strategy(
-                retry_policy,
+                retries.policy(),
                 AkamaiCdnRetryStrategy,
             ))
             .with(TracingMiddleware::<TimeTrace>::new())

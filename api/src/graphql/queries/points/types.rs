@@ -58,6 +58,7 @@ impl Points {
             account_to_use,
             proxy,
             &settings.mcdonalds.client_id,
+            base::http::RetryProfile::Interactive,
             &account_lock_txn,
         )
         .await?;
